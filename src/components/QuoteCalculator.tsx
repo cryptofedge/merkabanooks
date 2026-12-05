@@ -63,7 +63,7 @@ function PartHeading({ n, children }: { n: number; children: ReactNode }) {
   );
 }
 
-/** Selectable option row: hairline border; selected = ink border + orange bar along the bottom. */
+/** Selectable option row: hairline border; selected = ink border + turquoise bar along the bottom. */
 function optionRowClass(selected: boolean) {
   return cn(
     "relative flex min-h-11 cursor-pointer items-start gap-3 border bg-well px-4 py-3 transition-colors duration-150",

@@ -17,9 +17,9 @@
   --color-mist: #eeefec; /* light neutral grey for bands, hovers and overlays — never black */
   --color-studio: #f3f3f0; /* photo wells: product photos are multiplied onto it, so white backgrounds read as a soft studio */
 
-  /* One accent, for actions only: safety orange */
-  --color-accent: #ff5a1f; /* fills; always with ink text on top */
-  --color-accent-ink: #9f3208; /* orange text/links on white (7.2:1) */
+  /* One accent, for actions only: turquoise (owner's pick, 2026-12-05) */
+  --color-accent: #30d5c8; /* fills; always with ink text on top (10:1) */
+  --color-accent-ink: #08635c; /* turquoise text/links on white (7.1:1) */
 
   /* Status (Nooksguard availability, form states) */
   --color-ok: #1f6f43;
@@ -112,7 +112,7 @@ body {
     cursor: not-allowed;
   }
 
-  /* Primary action: orange plate, 2px ink border and a hard ink offset
+  /* Primary action: turquoise plate, 2px ink border and a hard ink offset
      shadow, like a printed sticker. Hover lifts it, press pushes it flat.
      The shadow is solid ink, never a soft blur. */
   .btn-primary {
@@ -295,7 +295,7 @@ body {
     box-shadow: 0 0 0 2px var(--color-ink), 6px 6px 0 2px var(--color-ink);
   }
 
-  /* Header nav link with an orange bar that wipes in under it on hover. */
+  /* Header nav link with a turquoise bar that wipes in under it on hover. */
   .nav-link {
     position: relative;
     padding-block: 0.25rem;
@@ -357,7 +357,7 @@ body {
   }
 
   /* Hero room photo: the hovered piece stays bright while the rest of the
-     photo fades back behind a white veil, with orange corner marks around it. */
+     photo fades back behind a white veil, with turquoise corner marks around it. */
   .room-focus {
     box-shadow: 0 0 0 200vmax rgb(255 255 255 / 0.5);
     --m: var(--color-accent);
@@ -372,7 +372,7 @@ body {
       linear-gradient(var(--m), var(--m)) bottom right / 2px 18px no-repeat;
   }
 
-  /* Hero room photo: a square orange ring that ripples out from each marker. */
+  /* Hero room photo: a square turquoise ring that ripples out from each marker. */
   .room-ping {
     position: absolute;
     inset: 0;
@@ -381,7 +381,7 @@ body {
     animation: room-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 
-  /* One orange scan line sweeps down a product photo on hover. */
+  /* One turquoise scan line sweeps down a product photo on hover. */
   .scanline {
     position: relative;
   }

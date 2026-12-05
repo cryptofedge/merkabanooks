@@ -11,7 +11,7 @@ interface TickerProps {
 }
 
 /**
- * Full-bleed orange ticker band. The list scrolls endlessly (CSS, see
+ * Full-bleed turquoise ticker band. The list scrolls endlessly (CSS, see
  * .marquee in globals.css), pauses on hover, and has a real pause button so
  * keyboard and touch users can stop the motion (WCAG 2.2.2). Reduced-motion
  * users get a still band.

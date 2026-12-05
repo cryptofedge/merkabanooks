@@ -35,11 +35,11 @@ hand-roll colors, radii or shadows.
 | `rule` | 1px hairlines between cells and around panels (neutral grey). |
 | `mist` | Light neutral grey: footer band, hover fills, overlay backdrops. Never black. |
 | `studio` | Soft studio grey: product photo wells and alternating full-bleed section bands (Nooksguard, quote). |
-| `accent` | Safety orange. **Fills only**: actions (primary buttons, the active state marker) plus the one ticker band on the home page. Text on it is always `text-ink`. |
-| `accent-ink` | Orange for text/links on paper or white (contrast-safe). Use sparingly. |
+| `accent` | Turquoise. **Fills only**: actions (primary buttons, the active state marker) plus the one ticker band on the home page. Text on it is always `text-ink`. |
+| `accent-ink` | Dark turquoise for text/links on paper or white (contrast-safe). Use sparingly. |
 | `ok` / `warn` / `danger` | Status only (live / coming soon / errors). |
 
-One accent. If something is orange, it should be something you can press,
+One accent. If something is turquoise, it should be something you can press,
 the current selection, or the home-page ticker band.
 
 ## Type
@@ -69,10 +69,10 @@ the current selection, or the home-page ticker band.
 
 | Class | What |
 |---|---|
-| `.btn .btn-primary` | Main action: orange plate, 2px ink border, hard ink offset shadow. Hover lifts, press flattens. One per view region. |
+| `.btn .btn-primary` | Main action: turquoise plate, 2px ink border, hard ink offset shadow. Hover lifts, press flattens. One per view region. |
 | `.btn .btn-secondary` | Other actions: white plate, 2px ink outline, same lift on hover. |
-| `.btn-tool` | Small square controls (zoom, swatch toggles, filters). Supports `aria-pressed` / `aria-checked` → ink border + orange underline bar. |
-| `.link` | Inline text link with orange underline. |
+| `.btn-tool` | Small square controls (zoom, swatch toggles, filters). Supports `aria-pressed` / `aria-checked` → ink border + turquoise underline bar. |
+| `.link` | Inline text link with turquoise underline. |
 | `.catalog-grid` + `.cell` | Hairline grid of white cells. |
 | `.panel` | Standalone white panel with hairline (forms, side rails). |
 | `.tag` | Small rectangular mono tag (e.g. `Zoom`, `360°` only for a real 3D model, `Coming soon`). |
@@ -88,8 +88,8 @@ view, not everywhere.
 |---|---|
 | `.type-outline` | Outlined display type for the single word that should hit hardest (hero: "rebuild."). |
 | `.lift` | On a `.cell`: hover pops the card out with an ink outline and hard offset shadow. Product cards, category cards, the hero parts list. |
-| `.nav-link` | Header nav link; an orange bar wipes in underneath on hover. |
-| `.marquee` / `<Ticker>` | Full-bleed orange ticker band of true statements in display type, with a pause button (WCAG 2.2.2). Home page only. |
+| `.nav-link` | Header nav link; a turquoise bar wipes in underneath on hover. |
+| `.marquee` / `<Ticker>` | Full-bleed turquoise ticker band of true statements in display type, with a pause button (WCAG 2.2.2). Home page only. |
 | Footer wordmark | Oversized `MERKABANOOKS` sized to run the full container width. |
 | `.btn-badge` / `<NooksguardButton>` | Logo button: white plate, ink border, hard shadow, the Nooksguard emblem as a tile flush left. In the header (emblem only below `lg`), the phone menu, and the Nooksguard section. |
 
@@ -120,9 +120,9 @@ because the lettering is unreadable at button size.
   `object-cover`, square corners.
 - Every "Who we serve" sector card carries a real photo.
 - The hero is a real room photo, not a model: numbered square markers (ink
-  border, white well, orange ripple) sit on the pieces; the hovered piece stays
+  border, white well, turquoise ripple) sit on the pieces; the hovered piece stays
   bright while the rest fades behind a white veil (never a dark one) with
-  orange corner marks around it.
+  turquoise corner marks around it.
 - Mobile first: everything stacks to one column at ~400px; no horizontal page
   scroll; tap targets ≥ 44px.
 
