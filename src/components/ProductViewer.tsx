@@ -7,7 +7,6 @@ import { motion, useMotionValue } from "framer-motion";
 import { Box, Image as ImageIcon, Loader2, Maximize2, Minus, Plus, RotateCcw, Ruler, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FINISHES } from "@/lib/finishes";
-import { formatCurrency } from "@/lib/quote-data";
 import type { Product } from "@/lib/categories";
 import { TURNTABLE_KEY_STEP, type TurntableApi } from "./viewer/useTurntable";
 import { PhotoStage, type PhotoZoomApi } from "./viewer/PhotoStage";
@@ -264,10 +263,6 @@ export function ProductViewer({ product, lowPower, origin, onClose }: ProductVie
           <div>
             <h2 className="text-2xl font-semibold leading-tight text-ink">{product.name}</h2>
             <p className="mt-2 text-sm text-ink-2">{product.description}</p>
-            <p className="mt-3 leading-none">
-              <span className="type-data text-2xl font-medium text-ink">{formatCurrency(product.price)}</span>
-              <span className="type-data ml-1 text-xs text-ink-3">/ unit</span>
-            </p>
           </div>
 
           <div className="border-t border-rule pt-4">

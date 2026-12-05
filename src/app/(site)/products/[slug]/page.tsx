@@ -79,13 +79,8 @@ async function ProductContent({ params }: ProductPageProps) {
     description: product.description,
     ...(product.imagePending ? {} : { image: `${SITE_URL}${product.image}` }),
     category: category.label,
-    offers: {
-      "@type": "Offer",
-      price: product.price.toFixed(2),
-      priceCurrency: "USD",
-      url: `${SITE_URL}/products/${product.slug}`,
-      seller: { "@type": "Organization", name: SITE_NAME },
-    },
+    url: `${SITE_URL}/products/${product.slug}`,
+    brand: { "@type": "Brand", name: SITE_NAME },
   };
 
   return (

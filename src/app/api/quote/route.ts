@@ -88,16 +88,19 @@ function buildNotificationHtml(body: QuoteRequestBody, reference: string): strin
   `;
 }
 
+// Customer-facing, so no prices (the site doesn't publish them); the sales copy above keeps them.
 function buildConfirmationHtml(body: QuoteRequestBody, reference: string): string {
+  const items = cleanItems(body.items);
+  const itemNames = items.map((i) => `${i.name} × ${i.qty}`).join("; ");
   return `
     <div style="font-family:Arial,Helvetica,sans-serif;max-width:560px">
       <h2 style="margin:0 0 12px">Thanks, ${escapeHtml(body.contactName ?? "")}.</h2>
       <p style="color:#374151;font-size:14px;line-height:1.5">
         We received your quote request${
           body.roomLabel
-            ? ` for <strong>${escapeHtml(body.roomLabel)}</strong> (${escapeHtml(String(body.units ?? ""))} units, est. ${formatCurrency(body.estimateTotal ?? 0)})`
+            ? ` for <strong>${escapeHtml(body.roomLabel)}</strong> (${escapeHtml(String(body.units ?? ""))} units)`
             : ""
-        }${cleanItems(body.items).length ? `, including ${escapeHtml(itemsSummary(cleanItems(body.items)))}` : ""}. Reference <strong>${escapeHtml(reference)}</strong>.
+        }${items.length ? `, including ${escapeHtml(itemNames)}` : ""}. Reference <strong>${escapeHtml(reference)}</strong>.
       </p>
       <p style="color:#374151;font-size:14px;line-height:1.5">
         Our procurement team will follow up within one business day.

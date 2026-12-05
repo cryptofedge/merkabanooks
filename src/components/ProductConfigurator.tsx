@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Maximize2, Minus, Plus, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatCurrency } from "@/lib/quote-data";
 import type { Product } from "@/lib/categories";
 import { PhotoStage, type PhotoZoomApi } from "./viewer/PhotoStage";
 import { ProductViewer } from "./ProductViewer";
@@ -20,7 +19,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Home-page product inspector: one real catalog product per category, shown
- * as its actual photo (zoomable), with price and a direct path to a quote.
+ * as its actual photo (zoomable), with a direct path to a quote.
  * Replaces the earlier stand-in 3D chair, which wasn't a real catalog item.
  */
 export function ProductConfigurator({ items }: { items: InspectorItem[] }) {
@@ -54,8 +53,7 @@ export function ProductConfigurator({ items }: { items: InspectorItem[] }) {
           Inspect every unit before it ships.
         </h2>
         <p className="max-w-[62ch] text-ink-2">
-          Zoom into the real product photo, check the price per unit, and send any item
-          straight to a quote. One pick from every category below.
+          Zoom into the real product photo and send any item straight to a quote. One pick from every category below.
         </p>
       </header>
 
@@ -93,10 +91,6 @@ export function ProductConfigurator({ items }: { items: InspectorItem[] }) {
             <p className="type-label">{category.label}</p>
             <h3 className="mt-2 text-2xl font-semibold leading-tight text-ink">{product.name}</h3>
             <p className="mt-2 text-sm text-ink-2">{product.description}</p>
-            <p className="mt-4 leading-none">
-              <span className="type-data text-3xl font-medium text-ink">{formatCurrency(product.price)}</span>
-              <span className="type-data ml-1 text-xs text-ink-3">/ unit · bulk pricing available</span>
-            </p>
           </div>
 
           <div className="flex flex-col gap-2">

@@ -13,11 +13,11 @@ import {
   UtensilsCrossed,
   type LucideIcon,
 } from "lucide-react";
-import { cacheLife } from "next/cache";
 import { CATEGORIES as STATIC_CATEGORIES, type Category, type Product } from "@/lib/categories";
+import { fetchCategoryRows, type ProductRow } from "@/lib/catalog-rows";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createPublicClient } from "@/lib/supabase/public";
-import type { ShapeKind, ShapeVariant } from "@/components/product-shapes";
+import type { ShapeKind } from "@/components/product-shapes";
 
 const ICONS: Record<string, LucideIcon> = {
   UtensilsCrossed,
@@ -34,29 +34,6 @@ const ICONS: Record<string, LucideIcon> = {
   Tag,
 };
 
-interface CategoryRow {
-  slug: string;
-  label: string;
-  description: string;
-  icon: string;
-  sort_order: number;
-}
-
-interface ProductRow {
-  id: string;
-  category_slug: string;
-  slug: string;
-  name: string;
-  price: number;
-  description: string;
-  image_url: string;
-  shape: string;
-  accent_hex: string;
-  shape_variant: ShapeVariant | null;
-  /** Added by supabase/migrations/add-model-url.sql; undefined on older schemas. */
-  model_url?: string | null;
-}
-
 function mapProduct(row: ProductRow): Product {
   return {
     id: row.id,
@@ -69,33 +46,6 @@ function mapProduct(row: ProductRow): Product {
     accentHex: row.accent_hex,
     shapeVariant: row.shape_variant ?? undefined,
     modelUrl: row.model_url || undefined,
-  };
-}
-
-// Raw DB rows only (no icon component references — those aren't serializable
-// across a "use cache" boundary) so the network round-trip to Supabase can be
-// cached and contribute to the prerendered static shell under Cache Components.
-async function fetchCategoryRows(): Promise<{ categoryRows: CategoryRow[]; productRows: ProductRow[] } | null> {
-  "use cache";
-  cacheLife("minutes");
-
-  if (!isSupabaseConfigured()) return null;
-
-  const supabase = createPublicClient();
-  const [{ data: categoryRows, error: categoriesError }, { data: productRows, error: productsError }] =
-    await Promise.all([
-      supabase.from("categories").select("*").order("sort_order"),
-      supabase.from("products").select("*").order("name"),
-    ]);
-
-  if (categoriesError || productsError || !categoryRows) {
-    console.error("[catalog] Supabase read failed, falling back to static data:", categoriesError || productsError);
-    return null;
-  }
-
-  return {
-    categoryRows: categoryRows as CategoryRow[],
-    productRows: (productRows ?? []) as ProductRow[],
   };
 }
 

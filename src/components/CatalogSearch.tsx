@@ -10,11 +10,9 @@ export interface SearchableProduct extends Product {
   categoryLabel: string;
 }
 
-type Sort = "featured" | "price-asc" | "price-desc";
-
 /**
- * Catalog search: type to search every product (name, description, category),
- * narrow by category, sort by price. With nothing entered, the page shows its
+ * Catalog search: type to search every product (name, description, category)
+ * and narrow by category. With nothing entered, the page shows its
  * normal category cards (`children`).
  */
 export function CatalogSearch({
@@ -28,34 +26,29 @@ export function CatalogSearch({
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
-  const [sort, setSort] = useState<Sort>("featured");
   const deferredQuery = useDeferredValue(query);
-  const ids = { q: useId(), cat: useId(), sort: useId() };
+  const ids = { q: useId(), cat: useId() };
 
-  const active = deferredQuery.trim() !== "" || category !== "all" || sort !== "featured";
+  const active = deferredQuery.trim() !== "" || category !== "all";
 
   const results = useMemo(() => {
     const words = deferredQuery.toLowerCase().split(/\s+/).filter(Boolean);
-    const filtered = products.filter((p) => {
+    return products.filter((p) => {
       if (category !== "all" && p.categorySlug !== category) return false;
       if (words.length === 0) return true;
       const haystack = `${p.name} ${p.description} ${p.categoryLabel}`.toLowerCase();
       return words.every((w) => haystack.includes(w));
     });
-    if (sort === "price-asc") return [...filtered].sort((a, b) => a.price - b.price);
-    if (sort === "price-desc") return [...filtered].sort((a, b) => b.price - a.price);
-    return filtered;
-  }, [products, deferredQuery, category, sort]);
+  }, [products, deferredQuery, category]);
 
   function reset() {
     setQuery("");
     setCategory("all");
-    setSort("featured");
   }
 
   return (
     <div className="mt-10">
-      <div role="search" className="grid gap-3 border-y border-rule py-4 sm:grid-cols-[minmax(0,1fr)_14rem_14rem]">
+      <div role="search" className="grid gap-3 border-y border-rule py-4 sm:grid-cols-[minmax(0,1fr)_14rem]">
         <div className="relative">
           <label htmlFor={ids.q} className="sr-only">
             Search products
@@ -82,16 +75,6 @@ export function CatalogSearch({
                 {c.label}
               </option>
             ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor={ids.sort} className="sr-only">
-            Sort
-          </label>
-          <select id={ids.sort} value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="field">
-            <option value="featured">Sort: catalog order</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
           </select>
         </div>
       </div>

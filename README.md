@@ -32,6 +32,23 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Hosting: GitHub Pages
+
+The public site is live at https://cryptofedge.github.io/merkabanooks/. Every
+push to `main` rebuilds it with [`.github/workflows/pages.yml`](.github/workflows/pages.yml)
+as a static export (`GITHUB_PAGES=true`, see [`next.config.ts`](next.config.ts)).
+
+Pages has no server, so that build leaves out the staff admin (`/admin`), the
+quote API, robots.txt and the sitemap, and reads the catalog from the built-in
+data rather than Supabase. Quote requests open the visitor's email app,
+addressed to the `QUOTE_EMAIL` repository variable; until it's set, the form
+says requests aren't connected yet. A normal `npm run build` still produces
+the full server app (admin included) for a host like Netlify.
+
+Building the Pages export on Windows writes the router's prefetch files into
+folders instead of dotted file names (a Next.js path bug), which breaks
+in-site navigation. Only Linux builds, like the workflow, are correct.
+
 ## Project structure
 
 ```

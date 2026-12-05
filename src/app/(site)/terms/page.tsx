@@ -23,10 +23,10 @@ export default function TermsPage() {
       <section>
         <h2 className="type-display mb-3 text-2xl text-ink">Prices and quotes</h2>
         <ul>
-          <li>Prices are list prices per unit in US dollars and can change without notice.</li>
+          <li>Prices are not published on this site. Pricing is provided in a written quote, in US dollars.</li>
           <li>
-            Estimates from the facility calculator and your quote list are not offers. An order is only confirmed when
-            we send you a written quote and you accept it.
+            Packages from the facility calculator and your quote list are requests, not offers. An order is only
+            confirmed when we send you a written quote and you accept it.
           </li>
           <li>Volume pricing, taxes, delivery, installation and lead times are set out in your quote.</li>
         </ul>

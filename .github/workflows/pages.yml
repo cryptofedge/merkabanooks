@@ -1,0 +1,50 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Pages serves static files only: the staff admin, the quote API, the
+      # admin middleware and robots/sitemap (useless under a sub-path) need a server.
+      - name: Remove server-only routes
+        run: rm -rf src/app/admin src/app/api src/middleware.ts src/app/robots.ts src/app/sitemap.ts
+      - run: npm run build
+        env:
+          GITHUB_PAGES: "true"
+          NEXT_PUBLIC_SITE_URL: https://cryptofedge.github.io/merkabanooks
+          # Inbox for quote requests (repo Settings → Variables). Unset = form shows "not connected yet".
+          NEXT_PUBLIC_QUOTE_EMAIL: ${{ vars.QUOTE_EMAIL }}
+      - run: touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

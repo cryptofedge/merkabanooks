@@ -26,7 +26,6 @@ import {
   BED_GRADES,
   ROOM_TYPES,
   calculateEstimate,
-  formatCurrency,
   type AddonId,
   type GradeId,
   type RoomTypeId,
@@ -40,8 +39,14 @@ export interface QuoteProductRef {
   image: string;
 }
 
-/** "package" = the facility estimate (+ any listed items); "list" = the quote list only. */
+/** "package" = the facility package (+ any listed items); "list" = the quote list only. */
 type QuoteMode = "package" | "list";
+
+// The GitHub Pages build has no /api/quote, so requests go out as a prefilled
+// email to NEXT_PUBLIC_QUOTE_EMAIL instead (sending is disabled until it's set).
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
+const QUOTE_EMAIL = process.env.NEXT_PUBLIC_QUOTE_EMAIL ?? "";
+const CAN_SEND = !IS_STATIC_EXPORT || QUOTE_EMAIL !== "";
 
 interface QuoteCalculatorProps {
   /** Flat catalog so `/?product=<slug>#quote` links can add that item to the quote list. */
@@ -119,11 +124,11 @@ export function QuoteCalculator({ catalog = [] }: QuoteCalculatorProps) {
     <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-8 sm:py-24">
       <header className="section-rule reveal grid gap-6 pt-6 md:grid-cols-[1fr_minmax(0,26rem)] md:items-end">
         <h2 className="type-display text-4xl text-ink sm:text-5xl lg:text-6xl">
-          Spec a facility, get a number in seconds.
+          Spec a facility, send it as one quote.
         </h2>
         <p className="max-w-[62ch] text-ink-2">
-          Facility package calculator. Built for bulk institutional buyers. Select a room type, scale to your
-          unit count, and get a real-time estimate you can turn into a formal RFQ.
+          Facility package builder. Built for bulk institutional buyers. Select a room type, scale to your
+          unit count, and see exactly what&apos;s included before you send it as a formal RFQ.
         </p>
       </header>
 
@@ -142,8 +147,7 @@ export function QuoteCalculator({ catalog = [] }: QuoteCalculatorProps) {
               </strong>
               <span className="text-ink-2">
                 {" · "}
-                <span className="type-data">{listTotals.units}</span> units · est.{" "}
-                <span className="type-data">{formatCurrency(listTotals.subtotal)}</span>
+                <span className="type-data">{listTotals.units}</span> units
               </span>
             </span>
           </p>
@@ -268,26 +272,23 @@ export function QuoteCalculator({ catalog = [] }: QuoteCalculatorProps) {
           </fieldset>
         </div>
 
-        {/* Spec sheet / estimate */}
+        {/* Spec sheet: what the package includes (pricing comes with the written quote) */}
         <aside className="panel flex flex-col lg:sticky lg:top-24">
           <div className="flex items-center gap-2 border-b border-ink px-5 py-4 sm:px-6">
             <FileText className="h-4 w-4 text-ink-3" aria-hidden="true" />
-            <h3 className="type-label text-ink">Estimated spec sheet</h3>
+            <h3 className="type-label text-ink">Package spec sheet</h3>
           </div>
 
           <div className="px-5 sm:px-6">
             <table className="w-full border-collapse text-sm">
-              <caption className="sr-only">Estimate line items</caption>
+              <caption className="sr-only">Package line items</caption>
               <thead>
                 <tr className="border-b border-rule">
                   <th scope="col" className="type-label py-2 pr-3 text-left font-bold">
                     Item
                   </th>
-                  <th scope="col" className="type-label py-2 pr-3 text-right font-bold">
-                    Qty
-                  </th>
                   <th scope="col" className="type-label py-2 text-right font-bold">
-                    Amount
+                    Qty
                   </th>
                 </tr>
               </thead>
@@ -295,42 +296,11 @@ export function QuoteCalculator({ catalog = [] }: QuoteCalculatorProps) {
                 {estimate.lineItems.map((item) => (
                   <tr key={item.label} className="border-b border-rule align-top">
                     <td className="py-2.5 pr-3 text-ink-2">{item.label}</td>
-                    <td className="type-data py-2.5 pr-3 text-right text-ink-2">{item.quantity}</td>
-                    <td className="type-data whitespace-nowrap py-2.5 text-right text-ink">
-                      {formatCurrency(item.total)}
-                    </td>
+                    <td className="type-data py-2.5 text-right text-ink">{item.quantity}</td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot>
-                <tr>
-                  <th scope="row" colSpan={2} className="pb-1 pr-3 pt-3 text-left font-normal text-ink-2">
-                    Subtotal
-                  </th>
-                  <td className="type-data whitespace-nowrap pb-1 pt-3 text-right text-ink">
-                    {formatCurrency(estimate.subtotal)}
-                  </td>
-                </tr>
-                {estimate.volumeDiscountRate > 0 && (
-                  <tr>
-                    <th scope="row" colSpan={2} className="py-1 pr-3 text-left font-normal text-ink-2">
-                      Volume discount (
-                      <span className="type-data">{Math.round(estimate.volumeDiscountRate * 100)}%</span>)
-                    </th>
-                    <td className="type-data whitespace-nowrap py-1 text-right text-ink">
-                      -{formatCurrency(estimate.volumeDiscount)}
-                    </td>
-                  </tr>
-                )}
-              </tfoot>
             </table>
-          </div>
-
-          <div className="mx-5 mt-3 border-t-2 border-ink pt-3 sm:mx-6">
-            <p className="type-label">Estimated total</p>
-            <p className="type-data mt-1 break-words text-4xl font-medium leading-tight text-ink">
-              {formatCurrency(estimate.estimatedTotal)}
-            </p>
           </div>
 
           <div className="flex flex-col gap-3 p-5 sm:p-6">
@@ -342,7 +312,7 @@ export function QuoteCalculator({ catalog = [] }: QuoteCalculatorProps) {
               Request this quote
             </button>
             <p className="text-xs text-ink-3">
-              Estimate only. Final pricing confirmed by our procurement team.
+              Pricing, including volume discounts, comes with your written quote.
             </p>
           </div>
         </aside>
@@ -441,6 +411,25 @@ function QuoteModal({
     setStatus("submitting");
 
     const formData = new FormData(e.currentTarget);
+
+    if (IS_STATIC_EXPORT) {
+      const notes = String(formData.get("notes") ?? "").trim();
+      const body = [
+        `Organization: ${formData.get("organization")}`,
+        `Contact: ${formData.get("contactName")}`,
+        `Email: ${formData.get("email")}`,
+        `Phone: ${formData.get("phone") || "—"}`,
+        ...(mode === "package" ? [`Package: ${roomLabel} · ${units} units`] : []),
+        ...(items.length > 0 ? ["", "Quote list:", ...items.map((i) => `- ${i.name} × ${i.qty}`)] : []),
+        ...(notes ? ["", `Notes: ${notes}`] : []),
+      ].join("\n");
+      const subject = `Quote request — ${formData.get("organization")}`;
+      window.location.href = `mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      // Not cleared: the list only goes out if the buyer presses send in their email app.
+      setStatus("success");
+      return;
+    }
+
     try {
       const res = await fetch("/api/quote", {
         method: "POST",
@@ -508,10 +497,12 @@ function QuoteModal({
               tabIndex={-1}
               className="type-display text-3xl text-ink"
             >
-              Quote request sent
+              {IS_STATIC_EXPORT ? "Finish in your email app" : "Quote request sent"}
             </p>
             <p className="text-sm text-ink-2">
-              Our procurement team will follow up within one business day.
+              {IS_STATIC_EXPORT
+                ? `We opened an email to ${QUOTE_EMAIL} with your request. Press send there and our procurement team will follow up within one business day.`
+                : "Our procurement team will follow up within one business day."}
             </p>
             <button type="button" onClick={onClose} className="btn btn-secondary mt-2">
               Close
@@ -525,12 +516,11 @@ function QuoteModal({
               </h3>
               {mode === "package" ? (
                 <p className="type-data mt-2 text-sm text-ink-2">
-                  {roomLabel} · {units} units · Est. {formatCurrency(estimateTotal)}
+                  {roomLabel} · {units} units
                 </p>
               ) : (
                 <p className="type-data mt-2 text-sm text-ink-2">
-                  {listTotals.lines} item{listTotals.lines === 1 ? "" : "s"} · {listTotals.units} units · Est.{" "}
-                  {formatCurrency(listTotals.subtotal)}
+                  {listTotals.lines} item{listTotals.lines === 1 ? "" : "s"} · {listTotals.units} units
                 </p>
               )}
               {items.length > 0 && (
@@ -616,15 +606,21 @@ function QuoteModal({
               </p>
             )}
 
+            {!CAN_SEND && (
+              <p className="border-l-[3px] border-ink pl-2 text-sm text-ink-2">
+                Online quote requests aren&apos;t connected yet. Please check back soon.
+              </p>
+            )}
+
             <button
               type="submit"
-              disabled={status === "submitting"}
+              disabled={status === "submitting" || !CAN_SEND}
               className="btn btn-primary mt-1 w-full"
             >
               {status === "submitting" && (
                 <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               )}
-              Send request
+              {IS_STATIC_EXPORT ? "Email request" : "Send request"}
             </button>
           </form>
         )}

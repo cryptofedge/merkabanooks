@@ -7,7 +7,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SITE_NAME } from "@/lib/site";
-import { formatCurrency } from "@/lib/quote-data";
 import type { Product } from "@/lib/categories";
 import { ROOMS, type RoomItem } from "./room/room-photo";
 import { RoomPhoto } from "./room/RoomPhoto";
@@ -297,7 +296,6 @@ export function HeroCinematic({ stats, roomItems = [] }: HeroCinematicProps) {
                       <span className="type-data mt-px text-xs text-ink-3">{pad(i + 1)}</span>
                       <span className="flex min-w-0 flex-col">
                         <span className="text-sm font-semibold leading-snug text-ink">{product.name}</span>
-                        <span className="type-data text-xs text-ink-2">{formatCurrency(product.price)} / unit</span>
                       </span>
                     </span>
                   </button>

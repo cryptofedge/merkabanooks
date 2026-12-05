@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import Image from "next/image";
-import { formatCurrency } from "@/lib/quote-data";
 import type { Product } from "@/lib/categories";
 import type { RoomItem, RoomPhotoSpec } from "./room-photo";
 
@@ -53,7 +52,7 @@ const scaled = (p: number) => `${50 + (p - 50) * SCALE}%`;
 
 /**
  * The hero's real room photo with the old 3D room's features: numbered
- * markers, a hover card with the catalog photo and price, the piece lighting
+ * markers, a hover card with the catalog photo and name, the piece lighting
  * up, click to open the product viewer, drag to look around and an idle sway.
  */
 export function RoomPhoto({
@@ -301,7 +300,6 @@ export function RoomPhoto({
           <div className="px-2.5 py-1.5">
             <p className="type-label">{pad(firstNumber + hovered.index)} · Catalog item</p>
             <p className="mt-0.5 text-xs font-semibold leading-tight text-ink">{hovered.item.product.name}</p>
-            <p className="type-data mt-0.5 text-[11px] text-ink-2">{formatCurrency(hovered.item.product.price)} / unit</p>
           </div>
         </div>
       )}

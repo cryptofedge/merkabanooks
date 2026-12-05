@@ -4,7 +4,6 @@ import { useEffect, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Rotate3d, ZoomIn } from "lucide-react";
-import { formatCurrency } from "@/lib/quote-data";
 import type { Product } from "@/lib/categories";
 import { ProductViewer } from "./ProductViewer";
 import { AddToQuoteButton } from "./quote/AddToQuoteButton";
@@ -80,11 +79,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
               </h3>
               <p className="mt-1 flex-1 text-sm text-ink-2">{product.description}</p>
 
-              <div className="mt-4 flex items-end justify-between gap-3">
-                <p className="leading-none">
-                  <span className="type-data text-xl font-medium text-ink">{formatCurrency(product.price)}</span>
-                  <span className="type-data ml-1 text-xs text-ink-3">/ unit</span>
-                </p>
+              <div className="mt-4 flex justify-end">
                 <AddToQuoteButton
                   product={{ slug: product.slug, name: product.name, price: product.price, image: product.image }}
                 />

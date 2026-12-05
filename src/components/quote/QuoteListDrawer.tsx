@@ -6,7 +6,6 @@ import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ClipboardList, Minus, Plus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatCurrency } from "@/lib/quote-data";
 import {
   QUOTE_LIST_ADDED_EVENT,
   QUOTE_LIST_OPEN_EVENT,
@@ -24,7 +23,7 @@ import {
  */
 export function QuoteListDrawer({ className }: { className?: string }) {
   const list = useQuoteList();
-  const { lines, units, subtotal } = quoteListTotals(list);
+  const { lines, units } = quoteListTotals(list);
   const [open, setOpen] = useState(false);
   const [pulse, setPulse] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -160,7 +159,6 @@ export function QuoteListDrawer({ className }: { className?: string }) {
                           </div>
                           <div className="flex items-center justify-between gap-2">
                             <QtyStepper qty={item.qty} name={item.name} onChange={(q) => setQuoteQty(item.slug, q)} />
-                            <span className="type-data text-sm text-ink">{formatCurrency(item.price * item.qty)}</span>
                           </div>
                         </div>
                       </li>
@@ -168,11 +166,7 @@ export function QuoteListDrawer({ className }: { className?: string }) {
                   </ul>
 
                   <div className="flex flex-col gap-3 border-t-2 border-ink p-5">
-                    <div className="flex items-baseline justify-between">
-                      <span className="type-label">Estimated subtotal</span>
-                      <span className="type-data text-2xl font-medium text-ink">{formatCurrency(subtotal)}</span>
-                    </div>
-                    <p className="text-xs text-ink-3">List prices per unit. Bulk pricing and delivery are confirmed in your quote.</p>
+                    <p className="text-xs text-ink-3">Pricing, bulk discounts and delivery are confirmed in your quote.</p>
                     <Link href="/?list=1#quote" onClick={() => setOpen(false)} className="btn btn-primary w-full">
                       Request a quote for these items
                     </Link>
